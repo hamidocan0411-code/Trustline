@@ -39,10 +39,10 @@ class JobNotificationListener : NotificationListenerService() {
 
 object JobParser {
     fun parse(group: String, raw: String): JSONObject? {
-        val priceRegex = Regex("""(?i)(\\d[\\d.,]*)\\s*(?:₺|TL|TRY)""")
+        val priceRegex = Regex("""(?i)(\d[\d.,]*)\s*(?:₺|TL|TRY)""")
         val priceMatch = priceRegex.find(raw)
         val price = priceMatch?.groupValues?.get(1)?.replace(".", "")?.replace(",", ".")?.toDoubleOrNull()?.toInt() ?: 0
-        val route = Regex("""(?i)([\\p{L}İıŞşĞğÜüÖöÇç .-]{2,30}?)\\s*(?:'dan|'den|'tan|'ten|dan|den|tan|ten)\\s+([\\p{L}İıŞşĞğÜüÖöÇç .-]{2,30}?)\\s*(?:'a|'e|'ya|'ye|'na|'ne)""").find(raw)
+        val route = Regex("""(?i)([\p{L}İıŞşĞğÜüÖöÇç .-]{2,30}?)\s*(?:'dan|'den|'tan|'ten|dan|den|tan|ten)\s+([\p{L}İıŞşĞğÜüÖöÇç .-]{2,30}?)\s*(?:'a|'e|'ya|'ye|'na|'ne)""").find(raw)
         val from = route?.groupValues?.getOrNull(1)?.trim().orEmpty()
         val to = route?.groupValues?.getOrNull(2)?.trim().orEmpty()
         val type = when {
