@@ -16,7 +16,9 @@ async function processCandidate(p){
  const job={id:key,text,price,chat:p.chat||"WhatsApp sohbeti",receivedAt:Date.now(),url:p.url||"https://web.whatsapp.com/"};
  const jobs=[job,...(data.jobs||[])].slice(0,200);const nextSeen=[key,...(cfg.seen||[])].slice(0,500);
  await chrome.storage.local.set({jobs,settings:{...cfg,seen:nextSeen}});
- await chrome.notifications.create(key,{type:"basic",iconUrl:"icon.png",title:price===null?"Yeni olası kurye işi":"Yeni iş ilanı • "+price+" TL",message:text.slice(0,180),priority:2});
+ await chrome.notifications.create(key,{type:"basic",iconUrl:"icon.svg",title:price===null?"Yeni olası kurye işi":"Yeni iş ilanı • "+price+" TL",message:text.slice(0,180),priority:2});
  return {accepted:true,job};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16);}
+
+chrome.notifications.onClicked.addListener(async()=>{const tabs=await chrome.tabs.query({url:"https://web.whatsapp.com/*"});if(tabs.length){await chrome.tabs.update(tabs[0].id,{active:true});if(tabs[0].windowId!==undefined)await chrome.windows.update(tabs[0].windowId,{focused:true});}else{await chrome.tabs.create({url:"https://web.whatsapp.com/"});}});
