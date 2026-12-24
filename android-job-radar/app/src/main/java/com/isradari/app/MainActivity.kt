@@ -1,7 +1,6 @@
 package com.isradari.app
 
 import android.Manifest
-import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -135,8 +134,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun notificationAccessEnabled(): Boolean {
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        return manager.isNotificationListenerAccessGranted(android.content.ComponentName(this, JobNotificationListener::class.java))
+        val enabled = Settings.Secure.getString(contentResolver, "enabled_notification_listeners").orEmpty()
+        return enabled.split(":").any { it.equals(android.content.ComponentName(this, JobNotificationListener::class.java).flattenToString(), true) }
     }
 
     private fun label(value: String) = TextView(this).apply { text = value; textSize = 14f; setTextColor(0xFFD0D0D4.toInt()); setPadding(0, 10, 0, 10) }
